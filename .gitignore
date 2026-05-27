@@ -20,3 +20,9 @@ kaggle_upload/
 *.png
 *.jpg
 .ipynb_checkpoints/
+
+# Top-performing strategy implementations (hidden for competition integrity)
+strategies/claude_v28_lean70.py
+strategies/claude_v29_ultra_lean.py
+strategies/claude_v49_lean40.py
+strategies/claude_v50_lean50.py

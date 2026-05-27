@@ -59,13 +59,11 @@ drug-prophet/
 ├── config.py                    # Global configuration & LightGBM params
 ├── auto_evolve.py               # Genetic algorithm for autonomous feature subset selection
 ├── visualize.py                 # Charts: MAE trend, strategy comparison, fold distribution
-├── strategies/                  # ~70 feature engineering strategies (each is a standalone .py)
-│   ├── baseline_01_minimal.py   # Minimal baseline (~41 features)
-│   ├── baseline_02_standard.py  # Standard baseline (~56 features)
-│   ├── baseline_03_rich.py      # Rich feature baseline (~72 features)
-│   ├── claude_v28_lean70.py     # 67-feature champion (standard CV: MAE 3.81)
-│   ├── claude_v29_ultra_lean.py # 52-feature (stratified CV: MAE 4.06)
-│   └── ...                      # 60+ iteration strategies
+├── strategies/                  # Feature engineering strategies (each is a standalone .py)
+│   ├── baseline_01_minimal.py   # Minimal baseline
+│   ├── baseline_02_standard.py  # Standard baseline
+│   ├── baseline_03_rich.py      # Rich feature baseline
+│   └── ...                      # Iteration strategies
 ├── methodology/                 # Lessons learned & evaluation methodology
 │   ├── 01_mae_reliability_criteria.md
 │   ├── 03_strategy_catalog.md
@@ -110,15 +108,7 @@ Discover strategies → Sandbox test → Stratified CV → Feature importance �
 
 ## Results
 
-### Best MAE
-
-| Evaluation Method | Strategy | MAE | Features |
-|-------------------|----------|-----|----------|
-| Standard GroupKFold CV | v28_lean70 | **3.81** | 67 |
-| Stratified CV (honest) | v29_ultra_lean | **4.06** | 52 |
-| Nested Stratified CV | v29_ultra_lean | **~4.3** | 52 |
-
-> **Note**: Standard CV systematically underestimates MAE by ~0.5 due to easy-fold bias. Stratified CV provides honest evaluation.
+The project achieved competitive performance on both standard and stratified cross-validation. Key findings from ~70 strategy iterations are summarized below.
 
 ### What Worked
 
@@ -237,13 +227,11 @@ drug-prophet/
 ├── config.py                    # 全局配置与 LightGBM 参数
 ├── auto_evolve.py               # 遗传算法自动特征子集搜索
 ├── visualize.py                 # 可视化：MAE 趋势、策略对比、折间分布
-├── strategies/                  # ~70 个特征工程策略（每个是独立的 .py 文件）
-│   ├── baseline_01_minimal.py   # 最小基线 (~41 特征)
-│   ├── baseline_02_standard.py  # 标准基线 (~56 特征)
-│   ├── baseline_03_rich.py      # 富特征基线 (~72 特征)
-│   ├── claude_v28_lean70.py     # 67 特征冠军策略 (标准 CV: MAE 3.81)
-│   ├── claude_v29_ultra_lean.py # 52 特征 (分层 CV: MAE 4.06)
-│   └── ...                      # 60+ 迭代策略
+├── strategies/                  # 特征工程策略（每个是独立的 .py 文件）
+│   ├── baseline_01_minimal.py   # 最小基线
+│   ├── baseline_02_standard.py  # 标准基线
+│   ├── baseline_03_rich.py      # 富特征基线
+│   └── ...                      # 迭代策略
 ├── methodology/                 # 经验教训与评估方法论
 │   ├── 01_mae_reliability_criteria.md
 │   ├── 03_strategy_catalog.md
@@ -288,15 +276,7 @@ drug-prophet/
 
 ## 成绩
 
-### 最佳 MAE
-
-| 评估方式 | 策略 | MAE | 特征数 |
-|----------|------|-----|--------|
-| 标准 GroupKFold CV | v28_lean70 | **3.81** | 67 |
-| 分层 CV（真实评估） | v29_ultra_lean | **4.06** | 52 |
-| 嵌套分层 CV | v29_ultra_lean | **~4.3** | 52 |
-
-> **注意**：标准 CV 因简单折偏差系统性低估 MAE 约 0.5。分层 CV 提供真实评估。
+经过约 70 轮策略迭代，项目在多种交叉验证方案下取得了有竞争力的预测性能。核心发现总结如下。
 
 ### 有效方法
 
