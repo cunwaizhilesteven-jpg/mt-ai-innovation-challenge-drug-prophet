@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python orchestrator.py)",
+      "Bash(python auto_evolve.py *)",
+      "Bash(python stratified_cv_eval.py *)",
+      "Bash(python catboost_cv_eval.py *)",
+      "Bash(python rank_expanded_features.py)",
+      "Bash(python create_v21.py)",
+      "Bash(python evaluate_ensemble.py *)",
+      "Bash(python generate_all_plots.py *)",
+      "Bash(python *.py)",
+      "Bash(pip install *)",
+      "Bash(pip list *)"
+    ]
+  }
+}
